@@ -142,5 +142,23 @@
     "claim": "The effort levels are `low`, `medium` (the default), `high`, `xhigh` and `max`.",
     "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
     "quote": "`low`, `medium` (the default), `high`, `xhigh`, or `max`"
+  },
+  {
+    "id": "F105",
+    "claim": "In the user settings file `~/.claude/settings.json`, Claude Code ignores a top-level `effortLevel` for Opus 5.5 and newer models.",
+    "url": "https://code.claude.com/docs/en/settings-reference#effortlevel",
+    "quote": "In your user settings file, `~/.claude/settings.json`, Claude Code ignores this key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models."
+  },
+  {
+    "id": "F106",
+    "claim": "Claude Code saves the effort level per model under `modelSettings`, so each model keeps its own level.",
+    "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+    "quote": "key in your user settings, so each model keeps its own saved level."
+  },
+  {
+    "id": "F116",
+    "claim": "In Claude Code, Opus 5.5 and later models default to `medium` effort.",
+    "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+    "quote": "`medium`: Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5"
   }
 ]
