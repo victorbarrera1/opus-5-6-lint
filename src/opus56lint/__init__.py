@@ -3,4 +3,4 @@
 from .checks import Finding, check_request, check_settings, check_source, load_rules
 
 __all__ = ["Finding", "check_request", "check_settings", "check_source", "load_rules"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
