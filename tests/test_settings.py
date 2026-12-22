@@ -57,3 +57,8 @@ def test_unrelated_settings_file_is_not_read_as_a_request(tmp_path):
     other = tmp_path / "settings.json"
     other.write_text(json.dumps({"theme": "dark"}))
     assert main([str(other), "--strict"]) == 0
+
+
+def test_missing_path_is_reported_without_a_traceback(tmp_path, capsys):
+    assert main([str(tmp_path / "nope.json")]) == 2
+    assert "no such file" in capsys.readouterr().err
