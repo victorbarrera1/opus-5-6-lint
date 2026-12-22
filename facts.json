@@ -1,0 +1,146 @@
+[
+  {
+    "id": "F01",
+    "claim": "The Claude API model ID is `claude-opus-5-6` (no date suffix).",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "Model ID: `claude-opus-5-6`"
+  },
+  {
+    "id": "F02",
+    "claim": "Context window is 1M tokens and the maximum output is 128K tokens.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "Context window: 1M tokens · Max output: 128K tokens"
+  },
+  {
+    "id": "F07",
+    "claim": "The default effort is `medium`. Set it explicitly and test other levels on your own tasks.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "**Start with `medium`, the default.** Set it explicitly, and then test other levels on your own tasks."
+  },
+  {
+    "id": "F09",
+    "claim": "`thinking: {\"type\": \"disabled\"}` returns a 400 error at every effort level; omit `thinking` instead.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "Sending `thinking: {\"type\": \"disabled\"}`"
+  },
+  {
+    "id": "F10",
+    "claim": "Omit `thinking` or set its type to `adaptive`; budgets and other thinking types are rejected.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "Omit `thinking` (csharp, go: `Thinking`) or set its type to `\"adaptive\"`."
+  },
+  {
+    "id": "F11",
+    "claim": "Set `max_tokens` to 128,000 for agentic coding, and start at 64,000 for other work at `xhigh` or `max`.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "For agentic coding, set the limit to 128,000 tokens, the model’s maximum. For other work at `xhigh` or `max` effort, start at 64,000."
+  },
+  {
+    "id": "F14",
+    "claim": "Only `tool_choice` types `auto` (the default) and `none` are accepted; forced `any`/`tool` returns a 400.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "type `auto` (the default) or `none`."
+  },
+  {
+    "id": "F15",
+    "claim": "Omit `temperature`, `top_p` and `top_k`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "Omit [`temperature`, `top_p`, and `top_k`]"
+  },
+  {
+    "id": "F16",
+    "claim": "Do not end `messages` with a prefilled assistant turn.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "with a prefilled assistant turn."
+  },
+  {
+    "id": "F17",
+    "claim": "Computer use needs the `computer_toolset_20260801` toolset; `computer_20251124` returns a 400, also on Amazon Bedrock.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "Declare the `computer_toolset_20260801` toolset, not an earlier tool version."
+  },
+  {
+    "id": "F20",
+    "claim": "Change the system prompt only in new conversations; mid-conversation, add instructions in a new message.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Change your system prompt in new conversations only."
+  },
+  {
+    "id": "F25",
+    "claim": "Non-standard schema keywords such as `nullable` return a 400; use `anyOf` with `{\"type\": \"null\"}` instead.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-keywords",
+    "quote": "replace `nullable` with an `anyOf` that lists the original schema and `{\"type\": \"null\"}`"
+  },
+  {
+    "id": "F27",
+    "claim": "MCP connector server names should be short ASCII letters, digits, hyphens and underscores; names such as `localhost:8080` return a 400.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#mcp-server-names",
+    "quote": "Short names made of ASCII letters, digits, hyphens, and underscores need no change."
+  },
+  {
+    "id": "F28",
+    "claim": "Fast mode for this model is listed only on Claude Models on Google Cloud; elsewhere `speed: \"fast\"` can return an error.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+    "quote": "For Claude Opus 5.6, it’s available on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed)."
+  },
+  {
+    "id": "F29",
+    "claim": "The `output-300k-2026-03-24` batch beta has no effect; keep batch `max_tokens` within 128K.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#extended-batch-output",
+    "quote": "The header has no effect on Claude Opus 5.6"
+  },
+  {
+    "id": "F35",
+    "claim": "For compaction, set `max_tokens` to at least 16,000 (64,000 at `xhigh` or `max`), or the summary can come back cut off or missing.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#compaction-summaries",
+    "quote": "Set the limit to at least 16,000. At `xhigh` or `max` effort, set it to at least 64,000"
+  },
+  {
+    "id": "F61",
+    "claim": "A request can define up to 4 cache breakpoints.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "quote": "You can define up to 4 cache breakpoints"
+  },
+  {
+    "id": "F65",
+    "claim": "Return one `tool_result` per `tool_use`, all together in the next user message, before any text.",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+    "quote": "return one `tool_result` for each `tool_use` block, all together in the next user message"
+  },
+  {
+    "id": "F66",
+    "claim": "A separate user message per tool result teaches the model to avoid parallel calls.",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use#troubleshooting",
+    "quote": "**Wrong:** a separate user message for each tool result"
+  },
+  {
+    "id": "F67",
+    "claim": "Task budgets (beta) accept a minimum `total` of 20,000 tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+    "quote": "is **20,000 tokens** on every"
+  },
+  {
+    "id": "F80",
+    "claim": "When mixing TTLs, 1-hour entries must come before 5-minute entries.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration",
+    "quote": "Cache entries with longer TTL must appear before shorter TTLs"
+  },
+  {
+    "id": "F89",
+    "claim": "`output_format` is deprecated; use `output_config.format`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "The `output_format` parameter for structured outputs is deprecated. Move its value to `output_config.format`"
+  },
+  {
+    "id": "F90",
+    "claim": "`adaptive` is a thinking mode, not an effort value.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking",
+    "quote": "Don’t pass `adaptive` as an `effort` value: `adaptive` is a thinking mode, not an effort level."
+  },
+  {
+    "id": "F91",
+    "claim": "The effort levels are `low`, `medium` (the default), `high`, `xhigh` and `max`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "`low`, `medium` (the default), `high`, `xhigh`, or `max`"
+  }
+]
