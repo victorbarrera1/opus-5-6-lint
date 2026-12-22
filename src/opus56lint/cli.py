@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .checks import check_request, check_settings, check_source, is_claude_settings, load_rules, requests_in
@@ -90,6 +91,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not args.paths:
         parser.error("give at least one path, or --rules")
+
+    missing = [raw for raw in args.paths if not Path(raw).exists()]
+    if missing:
+        for raw in missing:
+            print(f"✗ {raw}: no such file or folder", file=sys.stderr)
+        return 2
 
     ignored = {c.strip() for c in args.ignore.split(",") if c.strip()}
     findings = [
