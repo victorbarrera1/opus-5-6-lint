@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Claude Code settings files: O56023 flags a top-level `effortLevel` in `~/.claude/settings.json`, which Claude Code ignores for Opus 5.5 and newer, and O56024 flags an effort level saved for another Opus model but not for Opus 5.6. `--user-settings` treats any `settings.json` as the user file.
+- An example settings file in `examples/claude-code/`.
+
+### Fixed
+
+- A path that doesn't exist now prints a message and exits with 2 instead of a traceback.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

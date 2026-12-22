@@ -174,5 +174,21 @@
     "message": "Put every `tool_result` before any text in the user message.",
     "fact": "F65",
     "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+  },
+  {
+    "code": "O56023",
+    "severity": "warning",
+    "name": "user-settings-effort-ignored",
+    "message": "In `~/.claude/settings.json`, Claude Code ignores a top-level `effortLevel` for Opus 5.5 and newer models, so it doesn't set Opus 5.6's effort. Run `/effort` on Opus 5.6 or set it under `modelSettings`.",
+    "fact": "F105",
+    "source": "https://code.claude.com/docs/en/settings-reference#effortlevel"
+  },
+  {
+    "code": "O56024",
+    "severity": "warning",
+    "name": "effort-saved-for-other-model",
+    "message": "An effort level is saved for another Opus model under `modelSettings`, but not for `claude-opus-5-6`. Each model keeps its own level, so Opus 5.6 starts at its default `medium`. Run `/effort` on Opus 5.6.",
+    "fact": "F106",
+    "source": "https://code.claude.com/docs/en/model-config#adjust-effort-level"
   }
 ]

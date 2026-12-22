@@ -261,3 +261,43 @@ def check_source(text: str, path: str = "<source>") -> list[Finding]:
             if pattern.search(line):
                 found.append(_finding(code, f"{path}:{number}", line.strip()[:80]))
     return found
+
+
+SETTINGS_NAMES = {"settings.json", "settings.local.json"}
+OTHER_OPUS = re.compile(r"^claude-opus-(?!5-6\b)")
+
+
+def is_claude_settings(name: str, document: Any) -> bool:
+    """A Claude Code settings file: the right name and an effort key."""
+    return (
+        name in SETTINGS_NAMES
+        and isinstance(document, dict)
+        and ("effortLevel" in document or "modelSettings" in document)
+    )
+
+
+def check_settings(document: dict, where: str = "", user_file: bool = False) -> list[Finding]:
+    """Check the effort keys of a Claude Code settings file for Opus 5.6.
+
+    `user_file` marks `~/.claude/settings.json`, where a top-level `effortLevel` no longer
+    applies to Opus 5.5 and newer models.
+    """
+    if not isinstance(document, dict):
+        return []
+    found: list[Finding] = []
+    top_level = document.get("effortLevel")
+    if top_level is not None and user_file:
+        found.append(_finding("O56023", f"{where}effortLevel", repr(top_level)))
+    models = document.get("modelSettings")
+    if not isinstance(models, dict) or MODEL in models:
+        return found
+    if top_level is not None and not user_file:
+        return found  # the top-level level applies to Opus 5.6 in this file
+    saved = sorted(
+        name
+        for name, entry in models.items()
+        if OTHER_OPUS.match(str(name)) and isinstance(entry, dict) and "effortLevel" in entry
+    )
+    if saved:
+        found.append(_finding("O56024", f"{where}modelSettings", "saved for " + ", ".join(saved)))
+    return found

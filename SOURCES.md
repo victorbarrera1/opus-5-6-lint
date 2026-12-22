@@ -29,3 +29,6 @@ quote from each page, and `python tools/verify_sources.py` checks that the quote
 | F89 | `output_format` is deprecated; use `output_config.format`. | [models/opus-5-6/migration-guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide) |
 | F90 | `adaptive` is a thinking mode, not an effort value. | [build-with-claude/effort#effort-with-thinking](https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking) |
 | F91 | The effort levels are `low`, `medium` (the default), `high`, `xhigh` and `max`. | [models/opus-5-6/migration-guide#request-requirements](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements) |
+| F105 | In the user settings file `~/.claude/settings.json`, Claude Code ignores a top-level `effortLevel` for Opus 5.5 and newer models. | [settings-reference#effortlevel](https://code.claude.com/docs/en/settings-reference#effortlevel) |
+| F106 | Claude Code saves the effort level per model under `modelSettings`, so each model keeps its own level. | [model-config#adjust-effort-level](https://code.claude.com/docs/en/model-config#adjust-effort-level) |
+| F116 | In Claude Code, Opus 5.5 and later models default to `medium` effort. | [model-config#adjust-effort-level](https://code.claude.com/docs/en/model-config#adjust-effort-level) |
