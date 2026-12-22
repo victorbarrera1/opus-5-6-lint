@@ -1,0 +1,24 @@
+name: Wrong or outdated information
+description: Something here no longer matches Anthropic's documentation.
+labels: [docs]
+body:
+  - type: input
+    id: fact
+    attributes:
+      label: Fact ID or file
+      placeholder: "F07, or GUIDE.md section 2"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official page that shows the current information
+      placeholder: "https://platform.claude.com/docs/en/..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What the page says now
+    validations:
+      required: true

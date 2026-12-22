@@ -1,0 +1,178 @@
+[
+  {
+    "code": "O56001",
+    "severity": "error",
+    "name": "thinking-disabled",
+    "message": "`thinking` type `disabled` returns a 400 at every effort level. Omit `thinking` and lower the effort instead.",
+    "fact": "F09",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels"
+  },
+  {
+    "code": "O56002",
+    "severity": "error",
+    "name": "thinking-budget",
+    "message": "Thinking budgets and thinking types other than `adaptive` return a 400. Omit `thinking` or set it to `adaptive`.",
+    "fact": "F10",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements"
+  },
+  {
+    "code": "O56003",
+    "severity": "error",
+    "name": "forced-tool-choice",
+    "message": "`tool_choice` `any` or `tool` returns a 400. Use `auto` and ask for the tool in the prompt.",
+    "fact": "F14",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements"
+  },
+  {
+    "code": "O56004",
+    "severity": "error",
+    "name": "sampling-parameter",
+    "message": "`temperature`, `top_p` and `top_k` must be left out.",
+    "fact": "F15",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements"
+  },
+  {
+    "code": "O56005",
+    "severity": "error",
+    "name": "assistant-prefill",
+    "message": "`messages` ends with an assistant turn (prefill), which is rejected.",
+    "fact": "F16",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements"
+  },
+  {
+    "code": "O56006",
+    "severity": "error",
+    "name": "old-computer-tool",
+    "message": "Use the `computer_toolset_20260801` toolset instead of an earlier computer use tool.",
+    "fact": "F17",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements"
+  },
+  {
+    "code": "O56007",
+    "severity": "error",
+    "name": "nonstandard-schema-keyword",
+    "message": "`nullable` is not JSON Schema and returns a 400. Use `anyOf` with `{\"type\": \"null\"}`.",
+    "fact": "F25",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-keywords"
+  },
+  {
+    "code": "O56008",
+    "severity": "warning",
+    "name": "mcp-server-name",
+    "message": "MCP server names other than short ASCII letters, digits, hyphens and underscores can return a 400. Test it or rename it.",
+    "fact": "F27",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#mcp-server-names"
+  },
+  {
+    "code": "O56009",
+    "severity": "warning",
+    "name": "fast-mode",
+    "message": "Fast mode for this model is listed only on Claude Models on Google Cloud; elsewhere `speed: \"fast\"` can return an error.",
+    "fact": "F28",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
+  },
+  {
+    "code": "O56010",
+    "severity": "error",
+    "name": "max-tokens-too-high",
+    "message": "`max_tokens` is above the 128K output limit.",
+    "fact": "F02",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+  },
+  {
+    "code": "O56011",
+    "severity": "warning",
+    "name": "batch-300k-beta",
+    "message": "The `output-300k-2026-03-24` beta has no effect on this model.",
+    "fact": "F29",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#extended-batch-output"
+  },
+  {
+    "code": "O56012",
+    "severity": "warning",
+    "name": "effort-not-set",
+    "message": "`output_config.effort` is not set, so the request runs at the default `medium`. Set it explicitly.",
+    "fact": "F07",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels"
+  },
+  {
+    "code": "O56013",
+    "severity": "warning",
+    "name": "compaction-max-tokens",
+    "message": "With compaction, `max_tokens` below 16,000 can leave the summary cut off or missing (64,000 at `xhigh` or `max`).",
+    "fact": "F35",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#compaction-summaries"
+  },
+  {
+    "code": "O56014",
+    "severity": "error",
+    "name": "dated-model-id",
+    "message": "The model ID is `claude-opus-5-6`, with no date suffix.",
+    "fact": "F01",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+  },
+  {
+    "code": "O56015",
+    "severity": "error",
+    "name": "output-format",
+    "message": "`output_format` is deprecated. Move it to `output_config.format`.",
+    "fact": "F89",
+    "source": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
+  },
+  {
+    "code": "O56016",
+    "severity": "warning",
+    "name": "small-max-tokens-high-effort",
+    "message": "At `xhigh` or `max` effort, start `max_tokens` at 64,000 (128,000 for agentic coding).",
+    "fact": "F11",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels"
+  },
+  {
+    "code": "O56017",
+    "severity": "error",
+    "name": "invalid-effort",
+    "message": "Effort must be `low`, `medium`, `high`, `xhigh` or `max`; `adaptive` is a thinking mode.",
+    "fact": "F90",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking"
+  },
+  {
+    "code": "O56018",
+    "severity": "error",
+    "name": "task-budget-too-small",
+    "message": "`task_budget.total` must be at least 20,000 tokens.",
+    "fact": "F67",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/task-budgets"
+  },
+  {
+    "code": "O56019",
+    "severity": "error",
+    "name": "cache-ttl-order",
+    "message": "A 1-hour `cache_control` entry must come before any 5-minute entry.",
+    "fact": "F80",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration"
+  },
+  {
+    "code": "O56020",
+    "severity": "error",
+    "name": "too-many-breakpoints",
+    "message": "A request can define up to 4 cache breakpoints.",
+    "fact": "F61",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+    "code": "O56021",
+    "severity": "warning",
+    "name": "split-tool-results",
+    "message": "Return every `tool_result` for a turn in the next user message; splitting them teaches the model to avoid parallel calls.",
+    "fact": "F66",
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use#troubleshooting"
+  },
+  {
+    "code": "O56022",
+    "severity": "warning",
+    "name": "text-before-tool-result",
+    "message": "Put every `tool_result` before any text in the user message.",
+    "fact": "F65",
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+  }
+]
