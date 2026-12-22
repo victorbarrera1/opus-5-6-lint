@@ -1,6 +1,6 @@
 # opus-5-6-lint
 
-![Rules](https://img.shields.io/badge/rules-22-blue)
+![Rules](https://img.shields.io/badge/rules-24-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -11,8 +11,8 @@
 Claude Opus 5.6 rejects settings that worked on earlier models: a thinking budget, forced
 `tool_choice`, `temperature`, assistant prefill, `nullable` in a strict schema. Other settings
 don't fail but cost you, like leaving `effort` at its default or giving compaction too little
-`max_tokens`. `opus-5-6-lint` checks request bodies, Message Batches files and the Python or
-TypeScript code that builds them. Every rule links to the Anthropic page it comes from.
+`max_tokens`. `opus-5-6-lint` checks request bodies, Message Batches files, the Python or
+TypeScript code that builds them, and your Claude Code settings. Every rule links to the Anthropic page it comes from.
 
 ## Install
 
@@ -29,6 +29,7 @@ opus-5-6-lint request.json                 # one request body
 opus-5-6-lint batch.jsonl                  # a Message Batches file
 opus-5-6-lint src/                         # .py .ts .js .json files in a folder
 opus-5-6-lint src/ --format json --strict  # machine-readable; warnings fail too
+opus-5-6-lint ~/.claude/settings.json      # Claude Code: is Opus 5.6 still on medium?
 opus-5-6-lint --rules                      # every rule with its source
 ```
 
@@ -36,6 +37,24 @@ It exits with 1 when it finds an error (or a warning with `--strict`), so it fit
 hook or a CI step. JSON bodies for other models are skipped unless you pass `--force`, and source
 files are checked only when they mention `claude-opus-5-6`. Add `# opus56lint: ignore` to a line
 to skip it.
+
+### Claude Code switched to Opus 5.6 and feels worse?
+
+Claude Code saves an effort level for each model, and in `~/.claude/settings.json` it ignores a
+top-level `effortLevel` for Opus 5.5 and newer. So a level you raised on Opus 5.5 doesn't follow
+you to Opus 5.6, which starts at its default `medium` ([source](https://code.claude.com/docs/en/model-config#adjust-effort-level)).
+Point the linter at your settings file:
+
+```text
+$ opus-5-6-lint ~/.claude/settings.json
+⚠ ~/.claude/settings.json:effortLevel  O56023 user-settings-effort-ignored
+⚠ ~/.claude/settings.json:modelSettings  O56024 effort-saved-for-other-model
+```
+
+Then run `/effort` while you're on Opus 5.6. Files named `settings.json` or `settings.local.json`
+that have an `effortLevel` or `modelSettings` key are read as Claude Code settings. A top-level
+`effortLevel` still applies in project and local settings, so O56023 fires only for your user file
+(or any `settings.json` with `--user-settings`).
 
 In Python:
 
@@ -72,6 +91,8 @@ for finding in check_request(body):
 | O56020 | error | `too-many-breakpoints` | A request can define up to 4 cache breakpoints. | [F61](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
 | O56021 | warning | `split-tool-results` | Return every `tool_result` for a turn in the next user message; splitting them teaches the model to avoid parallel calls. | [F66](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use#troubleshooting) |
 | O56022 | warning | `text-before-tool-result` | Put every `tool_result` before any text in the user message. | [F65](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) |
+| O56023 | warning | `user-settings-effort-ignored` | A top-level `effortLevel` in `~/.claude/settings.json`, which Claude Code ignores for Opus 5.5 and newer. | [F105](https://code.claude.com/docs/en/settings-reference#effortlevel) |
+| O56024 | warning | `effort-saved-for-other-model` | An effort level saved under `modelSettings` for another Opus model but not for `claude-opus-5-6`, which then starts at `medium`. | [F106](https://code.claude.com/docs/en/model-config#adjust-effort-level) |
 
 JSON bodies get every rule. Source files get line-based checks for the rules that can be seen in
 one line (O56001–O56004, O56006, O56007, O56009, O56011, O56014, O56015), so they can miss a
